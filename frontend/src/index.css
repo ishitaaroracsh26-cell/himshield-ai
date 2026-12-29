@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 62% 5%;
+    --foreground: 210 40% 96%;
+    --card: 217 50% 10%;
+    --card-foreground: 210 40% 96%;
+    --primary: 189 94% 43%;
+    --primary-foreground: 222 62% 5%;
+    --secondary: 217 38% 15%;
+    --secondary-foreground: 210 40% 94%;
+    --muted: 217 35% 15%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 173 80% 40%;
+    --accent-foreground: 222 62% 5%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 215 30% 19%;
+    --input: 215 30% 19%;
+    --ring: 189 94% 43%;
+    --radius: 0.625rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: #040914;
+  }
+
+  body {
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    background-image:
+      radial-gradient(ellipse 80% 50% at 20% -10%, rgba(6, 182, 212, 0.08), transparent 60%),
+      radial-gradient(ellipse 70% 45% at 85% 0%, rgba(20, 184, 166, 0.06), transparent 60%);
+  }
+}
+
+/* Custom sleek scrollbar for command center */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #060d1b;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e3250;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2c4a73;
+}
+
+/* Command glass surface */
+.command-panel {
+  background: linear-gradient(180deg, rgba(13, 25, 45, 0.9) 0%, rgba(8, 17, 32, 0.92) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.12);
+  box-shadow: 0 10px 30px rgba(2, 8, 20, 0.42), inset 0 1px 0 rgba(148, 163, 184, 0.08);
+  backdrop-filter: blur(12px);
+}
+
+.command-grid-bg {
+  background-image:
+    linear-gradient(rgba(34, 211, 238, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* MapLibre GL JS theme overrides for dark command center */
+.maplibregl-ctrl-group {
+  background: rgba(7, 17, 32, 0.92) !important;
+  border: 1px solid rgba(56, 189, 248, 0.22) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4) !important;
+}
+.maplibregl-ctrl-group button {
+  color: #cbd5e1 !important;
+}
+.maplibregl-ctrl-group button:hover {
+  background: rgba(6, 182, 212, 0.18) !important;
+}
+.maplibregl-ctrl-group button .maplibregl-ctrl-icon {
+  filter: invert(0.85);
+}
+.maplibregl-popup-content {
+  background: #0a1528 !important;
+  color: #f1f5f9 !important;
+  border: 1px solid rgba(34, 211, 238, 0.3) !important;
+  border-radius: 0.625rem !important;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.6) !important;
+  padding: 12px 14px !important;
+}
+.maplibregl-popup-tip {
+  border-top-color: #0a1528 !important;
+  border-bottom-color: #0a1528 !important;
+}
+.maplibregl-popup-close-button {
+  color: #94a3b8 !important;
+  font-size: 16px !important;
+  padding: 2px 6px !important;
+}
+.maplibregl-ctrl-attrib {
+  background: rgba(4, 9, 20, 0.78) !important;
+  color: #94a3b8 !important;
+  font-size: 10px !important;
+}
+.maplibregl-ctrl-attrib a {
+  color: #38bdf8 !important;
+}

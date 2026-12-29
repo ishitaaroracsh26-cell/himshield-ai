@@ -1,0 +1,34 @@
+services:
+  postgis:
+    image: postgis/postgis:16-3.4
+    container_name: himshield-postgis
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: himshield
+      POSTGRES_PASSWORD: himshield_dev_change_me
+      POSTGRES_DB: himshield
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/migrations:/docker-entrypoint-initdb.d:ro
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: himshield-backend
+    restart: unless-stopped
+    env_file:
+      - .env.example
+    environment:
+      DATABASE_URL: postgresql+psycopg://himshield:himshield_dev_change_me@postgis:5432/himshield
+      DEMO_MODE: "true"
+      CORS_ORIGINS: http://localhost:5173,http://localhost:8080
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgis
+
+volumes:
+  pgdata:
